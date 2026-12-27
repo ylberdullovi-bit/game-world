@@ -24,6 +24,8 @@
   <section class="games" aria-label="Spel">
     <article class="game"><div class="art"><div class="art-tag">RIDE · RACE · EXPLORE</div><div class="game-icon">🚴</div></div><div class="content"><h2>E-BIKE WORLD</h2><p>Hoppa upp på cykeln, utforska världen och utmana dina vänner.</p><a class="play" href="https://e-bike-world.onrender.com/">SPELA E-BIKE <span>↗</span></a></div></article>
     <article class="game"><div class="art"><div class="art-tag">SKI · JUMP · COMPETE</div><div class="game-icon">⛷️</div></div><div class="content"><h2>SKI WORLD</h2><p>Ta dig nerför backen, samla poäng och tävla mot kompisarna.</p><a class="play" href="https://e-bike-world.onrender.com/ski">SPELA SKI WORLD <span>↗</span></a></div></article>
+    <article class="game"><div class="art"><div class="art-tag">FLY · DODGE · RACE</div><div class="game-icon">✈️</div></div><div class="content"><h2>SKY WORLD</h2><p>Flyg mellan bergsväggarna, träffa ringarna och tävla mot kompisarna.</p><a class="play" href="https://e-bike-world.onrender.com/sky">SPELA SKY WORLD <span>↗</span></a></div></article>
+    <article class="game"><div class="art"><div class="art-tag">RIDE · JUMP · TRICKS</div><div class="game-icon">🌊</div></div><div class="content"><h2>JETSKI WORLD</h2><p>Gasa över vågorna, gör tricks i luften och tävla mot kompisarna.</p><a class="play" href="https://e-bike-world.onrender.com/jet">SPELA JETSKI WORLD <span>↗</span></a></div></article>
   </section>
   <section class="lobby" aria-live="polite">
     <h2>👥 VILKA ÄR I GAME WORLD?</h2>
@@ -37,6 +39,16 @@
       <div class="world-head"><span>⛷️ SKI WORLD</span><span class="count" id="sk-count">Hämtar status…</span></div>
       <div class="presence-list" id="sk-list"><span class="empty">Ansluter till spelvärlden…</span></div>
       <a class="join" href="https://e-bike-world.onrender.com/ski">VÄLJ SKI WORLD</a>
+    </div>
+    <div class="world-presence">
+      <div class="world-head"><span>✈️ SKY WORLD</span><span class="count" id="fl-count">Hämtar status…</span></div>
+      <div class="presence-list" id="fl-list"><span class="empty">Ansluter till spelvärlden…</span></div>
+      <a class="join" href="https://e-bike-world.onrender.com/sky">VÄLJ SKY WORLD</a>
+    </div>
+    <div class="world-presence">
+      <div class="world-head"><span>🌊 JETSKI WORLD</span><span class="count" id="je-count">Hämtar status…</span></div>
+      <div class="presence-list" id="je-list"><span class="empty">Ansluter till spelvärlden…</span></div>
+      <a class="join" href="https://e-bike-world.onrender.com/jet">VÄLJ JETSKI WORLD</a>
     </div>
     <div class="lobby-note">Statusen uppdateras automatiskt. Spelare visas när de har öppnat respektive spel. Om någon bara är i spelmenyn visas det separat från aktivt spelande.</div>
   </section>
@@ -61,9 +73,11 @@ async function refreshLobby(){
     };
     draw('ebike','eb-list','eb-count');
     draw('ski','sk-list','sk-count');
+    draw('sky','fl-list','fl-count');
+    draw('jet','je-list','je-count');
   }catch(e){
-    ['eb-list','sk-list'].forEach(id=>document.getElementById(id).innerHTML='<span class="empty">Spelservern svarar inte just nu. Statusen visas när den är igång.</span>');
-    ['eb-count','sk-count'].forEach(id=>document.getElementById(id).textContent='Ej tillgänglig');
+    ['eb-list','sk-list','fl-list','je-list'].forEach(id=>document.getElementById(id).innerHTML='<span class="empty">Spelservern svarar inte just nu. Statusen visas när den är igång.</span>');
+    ['eb-count','sk-count','fl-count','je-count'].forEach(id=>document.getElementById(id).textContent='Ej tillgänglig');
   }
 }
 refreshLobby();setInterval(refreshLobby,5000);

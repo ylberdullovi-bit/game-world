@@ -1,7 +1,7 @@
 {
   "name": "GAME WORLD",
   "short_name": "Game World",
-  "description": "En portal till E-Bike World och Ski World.",
+  "description": "En portal till E-Bike World, Ski World, Sky World och Jetski World.",
   "lang": "sv-SE",
   "start_url": "./",
   "scope": "./",
